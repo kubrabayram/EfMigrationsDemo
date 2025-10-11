@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("EfMigrationsDemo")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+77696096f4b4a24ecb277daed78ce913e09979fc")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8303ea8fd8bff1a11f87efab0f5d96446a68cc26")]
 [assembly: System.Reflection.AssemblyProductAttribute("EfMigrationsDemo")]
 [assembly: System.Reflection.AssemblyTitleAttribute("EfMigrationsDemo")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
