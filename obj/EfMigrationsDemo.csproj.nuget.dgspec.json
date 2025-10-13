@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\kubra\\Desktop\\migration\\EfMigrationsDemo\\EfMigrationsDemo.csproj": {}
+    "C:\\Users\\kubra\\Desktop\\migration\\EFMigrationsDemo\\EfMigrationsDemo.csproj": {}
   },
   "projects": {
-    "C:\\Users\\kubra\\Desktop\\migration\\EfMigrationsDemo\\EfMigrationsDemo.csproj": {
+    "C:\\Users\\kubra\\Desktop\\migration\\EFMigrationsDemo\\EfMigrationsDemo.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\kubra\\Desktop\\migration\\EfMigrationsDemo\\EfMigrationsDemo.csproj",
+        "projectUniqueName": "C:\\Users\\kubra\\Desktop\\migration\\EFMigrationsDemo\\EfMigrationsDemo.csproj",
         "projectName": "EfMigrationsDemo",
-        "projectPath": "C:\\Users\\kubra\\Desktop\\migration\\EfMigrationsDemo\\EfMigrationsDemo.csproj",
+        "projectPath": "C:\\Users\\kubra\\Desktop\\migration\\EFMigrationsDemo\\EfMigrationsDemo.csproj",
         "packagesPath": "C:\\Users\\kubra\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\kubra\\Desktop\\migration\\EfMigrationsDemo\\obj\\",
+        "outputPath": "C:\\Users\\kubra\\Desktop\\migration\\EFMigrationsDemo\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files\\DevExpress 24.1\\Components\\Offline Packages",
@@ -80,6 +80,10 @@
               "suppressParent": "All",
               "target": "Package",
               "version": "[9.0.9, )"
+            },
+            "Swashbuckle.AspNetCore": {
+              "target": "Package",
+              "version": "[9.0.6, )"
             }
           },
           "imports": [
@@ -94,6 +98,9 @@
           "assetTargetFallback": true,
           "warn": true,
           "frameworkReferences": {
+            "Microsoft.AspNetCore.App": {
+              "privateAssets": "none"
+            },
             "Microsoft.NETCore.App": {
               "privateAssets": "all"
             }

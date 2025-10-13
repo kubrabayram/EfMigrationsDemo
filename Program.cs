@@ -1,51 +1,40 @@
-﻿// Program.cs
-using System;
-using System.Linq;
-using EfMigrationsDemo;              // <-- AppDbContext, Blog, Post, Comment buradaki namespace
-using Microsoft.EntityFrameworkCore; // <-- db.Database.Migrate()
+﻿using EfMigrationsDemo;
+using EfMigrationsDemo.Models;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration; // (opsiyonel ama ekleyelim)
+using Microsoft.AspNetCore.Builder;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
 
-using var db = new AppDbContext();
+var builder = WebApplication.CreateBuilder(args);
 
-// Varsa bekleyen migration'ları uygula (tablo yoksa oluşturur)
-db.Database.Migrate();
+// Connection string'i güvenli şekilde oku:
+// 1) appsettings(.{Environment}).json -> ConnectionStrings:DefaultConnection
+// 2) ENV var: DefaultConnection
+// 3) Son çare: local fallback
+var connString = builder.Configuration.GetSection("ConnectionStrings")["DefaultConnection"]
+               ?? Environment.GetEnvironmentVariable("DefaultConnection")
+               ?? "Server=.;Database=EfMigDemo;Trusted_Connection=True;TrustServerCertificate=True";
 
-// Örnek veri: aynı blogu iki kere eklememek için kontrol
-var blog = db.Blogs.FirstOrDefault(b => b.Name == "Migration Blog");
-if (blog is null)
-{
-    blog = new Blog { Name = "Migration Blog" };
-    db.Blogs.Add(blog);
-    db.SaveChanges();
-
-    db.Posts.Add(new Post
+// SQL Server provider
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseSqlServer(connString, sql =>
     {
-        Title = "İlk Yazı",
-        Content = "Migration ile tablo eklendi!",
-        CreatedAt = DateTime.UtcNow,
-        BlogId = blog.Id
-    });
-    db.SaveChanges();
+        sql.EnableRetryOnFailure(5, TimeSpan.FromSeconds(10), null);
+    }));
+
+// Swagger
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+
+var app = builder.Build(); // ← DÜZELTİLEN KISIM
+
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
 }
 
-// Verileri yazdır
-Console.WriteLine("Bloglar ve yazıları:");
-foreach (var b in db.Blogs.ToList())
-{
-    Console.WriteLine($"Blog: {b.Name}");
-    var posts = db.Posts.Where(p => p.BlogId == b.Id).ToList();
-    foreach (var p in posts)
-    {
-        Console.WriteLine($"  - {p.Title} ({p.CreatedAt}): {p.Content}");
-    }
-    
-    using (var conn = db.Database.GetDbConnection())
-{
-    await conn.OpenAsync();
-    using var cmd = conn.CreateCommand();
-    cmd.CommandText = "SELECT name FROM sqlite_master WHERE type='table' ORDER BY 1;";
-    using var reader = await cmd.ExecuteReaderAsync();
-    Console.WriteLine("\nTablolar:");
-    while (await reader.ReadAsync())
-        Console.WriteLine(" - " + reader.GetString(0));
-}
-}
+app.MapGet("/", () => "✅ EF Migrations Demo API is running...");
+
+app.Run();
