@@ -4,3 +4,20 @@ obj/
 *.user
 *.suo
 *.log
+# Build output
+[Bb]in/
+[Oo]bj/
+out/
+publish/
+efbundle
+efbundle.exe
+
+# Local databases
+*.db
+*.db-shm
+*.db-wal
+
+# IDE / OS
+.vs/
+*.user
+.DS_Store
